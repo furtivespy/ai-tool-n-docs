@@ -1,7 +1,7 @@
 # Weekly team backup to ai-tool-n-docs
 
 - Folder: weekly-team-backup-to-ai-tool-n-docs
-- Schedule: CRON_TZ=America/New_York 32 21 * * 0 (Sundays 9:32 PM)
+- Schedule: CRON_TZ=America/New_York 32 21 * * 0 (Every Sunday at 9:32 PM)
 - Status: enabled
 
 ## Prompt

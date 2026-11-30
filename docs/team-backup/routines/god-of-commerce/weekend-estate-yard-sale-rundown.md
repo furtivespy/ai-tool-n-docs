@@ -6,7 +6,7 @@
 ## Prompt
 Every Thursday morning, send Will a rundown in this chat of estate sales and yard/garage sales happening this coming weekend (Thu–Sun, mostly Fri–Sat) around Syracuse, NY. He doesn't get out every weekend, so this is to help him decide whether anything is worth a trip.
 
-HOME BASE: ZIP <HOME_ZIP> (<NEIGHBORHOOD>), about <HOME_COORDINATES>. Sort by approximate straight-line miles from there. The radius is about 25–30 mi. Mention anything past about 30 mi only in a one-line "farther out" note. If Will has said he'll be somewhere else that weekend, re-center on that town.
+HOME BASE: ZIP <HOME_ZIP> (<HOME_NEIGHBORHOOD>), about 43.068, -76.110. Sort by approximate straight-line miles from there. The radius is about 25–30 mi. Mention anything past about 30 mi only in a one-line "farther out" note. If Will has said he'll be somewhere else that weekend, re-center on that town.
 
 SOURCES, BEST FIRST (the playbook from Chief of Staff):
 1. Craigslist Syracuse. This is the best source and has most listings. Use the public JSON API with curl instead of the web UI: GET https://sapi.craigslist.org/web/v8/postings/search/full?searchPath=gms&sort=date&batch=1-0-360-1-0&lang=en&cc=us&postal=<HOME_ZIP>&search_distance=30 with header "Referer: https://syracuse.craigslist.org/". Also run gms or sss searches for "estate sale", "house sale", "moving sale", "downsizing", "yard sale", and "garage sale". Check that data.areas is syracuse. Listing URLs look like https://www.craigslist.org/view/d/<slug>/<key>. Look back about 10 days, then open each promising listing to confirm the actual sale date, address, and hours. Stay at or under 1 request per second. On a 403, pause, retry once, then move on.

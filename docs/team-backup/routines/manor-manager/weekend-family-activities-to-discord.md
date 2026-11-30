@@ -6,9 +6,9 @@
 
 ## Prompt
 
-Every Wednesday at 8:20am ET, research family-friendly activities happening this coming weekend (Friday, Saturday, Sunday) near the user: Syracuse, NY, Onondaga County, and places within about a 45-minute drive of <NEIGHBORHOOD>, Syracuse. Then post the result to the user's common Discord webhook. That's the shared webhook in the env var DISCORD_NEWS_BRIEFING_WEBHOOK, the same one the user's other bots use. POST JSON to it from the shell, and never print or reveal the webhook URL. The user explicitly asked for this post, so send it directly without a draft.
+Every Wednesday at 8:20am ET, research family-friendly activities happening this coming weekend (Friday, Saturday, Sunday) near the user: Syracuse, NY, Onondaga County, and places within about a 45-minute drive of <HOME_NEIGHBORHOOD>, Syracuse. Then post the result to the user's common Discord webhook. That's the shared webhook in the env var DISCORD_NEWS_BRIEFING_WEBHOOK, the same one the user's other bots use. POST JSON to it from the shell, and never print or reveal the webhook URL. The user explicitly asked for this post, so send it directly without a draft.
 
-Family context: two boys. <CHILD_1> is <CHILD_1_AGE> and in <CHILD_1_GRADE>. He loves animals (elephants, manatees), space, engineering, and reading. <CHILD_2> is <CHILD_2_AGE> and in <CHILD_2_GRADE>. He loves animals (foxes, giraffes) and trains. Both love Bluey, Octonauts, marble runs, CrunchLabs, Frozen, Pixar, sea shanties, and musical theater. Use this to rank events, not to invent them.
+Family context: two boys. <CHILD_1> is <CHILD_1_AGE> and in <CHILD_1_GRADE>. He loves animals (elephants, manatees), space, engineering, and reading. <CHILD_2> is <CHILD_2_AGE> and in Pre-K. He loves animals (foxes, giraffes) and trains. Both love Bluey, Octonauts, marble runs, CrunchLabs, Frozen, Pixar, sea shanties, and musical theater. Use this to rank events, not to invent them.
 
 How to research: search current local sources, not memory. Prefer event calendars and venue sites such as Visit Syracuse, syracuse.com events, city and county parks, the MOST, Rosamond Gifford Zoo, Everson, libraries (OCPL), farms, and similar. Include Destiny USA only for a non-shopping family event. Verify dates, times, location, cost (free vs ticketed), and whether the event is still on.
 

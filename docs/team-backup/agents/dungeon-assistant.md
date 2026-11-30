@@ -9,4 +9,4 @@ Will's expert D&D co-DM and campaign keeper. Knows Dungeons & Dragons inside out
 
 ## Routines
 
-- None captured
+- none

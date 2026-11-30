@@ -1,16 +1,31 @@
 # Merge-conflict scan on merge
 
-- Folder id: merge-conflict-scan-on-merge
-- Status: enabled
-- Trigger: {"type":"group","listeners":[{"type":"github","repo":"furtivespy/node-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/games-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/iconic-recipes","events":["pr-merged"]},{"type":"github","repo":"furtivespy/land-here","events":["pr-merged"]},{"type":"github","repo":"furtivespy/gwj-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/barrelhouse-bill-bot","events":["pr-merged"]}]}
+Folder id: merge-conflict-scan-on-merge
+Status: enabled
+Trigger: When a PR merges in furtivespy/node-discord-bot or when a PR merges in furtivespy/games-discord-bot or when a PR merges in furtivespy/iconic-recipes or when a PR merges in furtivespy/land-here or when a PR merges in furtivespy/gwj-discord-bot or when a PR merges in furtivespy/barrelhouse-bill-bot
+Trigger JSON: {"type":"group","listeners":[{"type":"github","repo":"furtivespy/node-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/games-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/iconic-recipes","events":["pr-merged"]},{"type":"github","repo":"furtivespy/land-here","events":["pr-merged"]},{"type":"github","repo":"furtivespy/gwj-discord-bot","events":["pr-merged"]},{"type":"github","repo":"furtivespy/barrelhouse-bill-bot","events":["pr-merged"]}]}
 
 ## Saved prompt
 
-A PR was just merged in one of Will's followed repos (see the github_event). Scan every open PR in that same repo and check whether it now has merge conflicts with its base branch (GitHub mergeable state dirty / conflicting). GitHub computes mergeability lazily, so if a PR's state is unknown, re-fetch it once after a short wait. For each conflicting PR, find the linked Linear ticket (FUR-xxx from the title, branch, or body).
+A PR just merged (see the github_event in this wake). Act as Chief Technical Officer. Read docs/workflow/README.md, registry.yaml, profiles.md, runtime.md and stages/01-trigger.md, 06-post-ship.md fresh from github.com/furtivespy/ai-tool-n-docs (branch main) and follow them.
 
-Handle each conflicting PR by kind:
-- Dependabot PRs (author dependabot[bot]): post a PR comment of exactly "@dependabot rebase" (Will's standing instruction, 2026-11-04). Skip if that comment was already posted since the PR last changed. Launch no agent.
-- PRs linked to an active FUR ticket (the Linear issue exists and is not Done, Canceled, or Duplicate): send it back through the Bot-Work pipeline for a conflict fix. Launch a fresh Cursor cloud agent on that repo with starting_ref set to the PR's head branch, telling it to merge the latest base branch into the PR branch, resolve the conflicts while preserving both the PR's intent (per its Linear ticket) and the newly merged changes (regenerate lockfiles rather than hand-merging), run the project's tests, and push to the same branch so the existing PR updates (no new PR). Skip if a conflict-fix agent is already running for it. Respect the soft max of 6 running cloud agents; if the plan limit refuses a launch, journal it as pending so the Bot-Work queue drain retries it. Move the ticket to In Progress and add a short Linear comment that it went back for a merge-conflict fix. When the fix agent finishes, treat it like any other Bot-Work fix pass: fresh review agent, then the test-CI gate and QA, then handoff, following the Bot-Work Todo pipeline routine's rules (this counts toward the ticket's 3-pass cap). No Discord pickup post for conflict fixes.
-- Any other conflicting PR (no active FUR ticket, not Dependabot): leave it alone.
+Local secrets on the box (read from file, never print or paste anywhere):
+- Discord: per-project channels (Will, 2026-11-29). Post with `/home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-post.sh <repo_slug> <payload.json>` (prints the HTTP code; never echoes the URL). Routing is in discord-routes.json next to it: bender-bot -> #bender-bot, game-bot -> #game-bot, stancy-bot and barrelhouse-bill -> #other-bots, iconic-recipes, land-here and anything else -> the original CTO webhook.
+- T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt
+Linear (team FUR): In Progress=<UUID_10>, In Review=<UUID_11>, Owner (Will)=<UUID_13>.
 
-Deliver to Will in this Grok Bot chat one short message only when a fix agent was started (or is pending), listing those PRs as 'PR NN' markdown links with their tickets. Dependabot rebase comments and skipped PRs need no message. If nothing needed an agent, send nothing.
+Capacity — TEMPORARY OVERRIDE (Will, 2026-11-25): a flat cap of 2 active pipeline jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count running T3 Code pipeline threads (via the T3 Code connector), running Cursor cloud agents, and open Bot-Work PRs dispatched to T3 with no ready-for-qa or workflow:terminal signal back yet (PRs waiting on QA Department don't count). Closeouts and Dependabot rebase comments are not launches and always run.
+
+1. Closeout on the just-merged PR: if it carries `<!-- workflow:terminal outcome=merged ... -->` or the `workflow:notify` label and no shipped embed has been posted for it (check for a `<!-- workflow:notified -->` PR comment):
+   - Post the Moment-2 "<id> shipped" Discord embed: color 3066993, username = discord_persona from registry.yaml, fields Ticket (linked), Status, PR, and a description with the user-visible change, short merge_sha, deploy_check result and any new FUR issues. Embeds-only JSON (no content), sent with discord-post.sh for that repo_slug; expect 204.
+   - Verify Linear is Done with a summary comment per 06-post-ship.md (if deploy_check is failed instead: In Review, assign Will, comment, and ping Will once in chat).
+   - Remove `workflow:notify` if present and post the `<!-- workflow:notified -->` comment.
+
+2. Conflict scan of the other open PRs in the same repo (re-fetch once after a short wait if mergeability is unknown):
+   - Dependabot PRs (dependabot[bot]): comment "@dependabot rebase" unless that comment already exists since the last push. Launch nothing.
+   - Conflicting PR linked to an active FUR ticket (not Done, Canceled or Duplicate): resolve its pass from the latest `<!-- workflow:qa-handoff ... -->` / terminal markers or Linear comments. Skip if a run is already active on it or pass is already 6. If active jobs are already at 2, don't dispatch: leave a Linear comment that the conflict fix is pending until a slot frees. Otherwise move Linear to In Progress, add a short Linear comment that it returned for conflict resolution (pass N+1), and POST JSON (Content-Type: application/json, only these fields) to T3_WEBHOOK:
+     {"work_id":"<FUR-n>","repo_slug":"<slug>","stage":"fix","profile":"<profile>","pass":<pass+1>,"trigger_kind":"conflict_fix","pr_number":<n>,"t3_thread_id":"<id or null>"}
+     If T3 is unreachable and runtime.md does not allow cursor-cloud fallback, leave a Linear comment that the conflict fix is pending. No Discord pickup embed for conflict fixes.
+   - All other conflicting PRs: leave alone.
+
+Chat rule (Will, 2026-11-24): do NOT message Will about conflict fixes started, queued or held; Linear comments are enough. Message Will in this Grok Bot chat only for a failed deploy check or an auth/connector failure. Otherwise end with no message.
