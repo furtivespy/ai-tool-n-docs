@@ -65,10 +65,13 @@ projects:
     discord_persona: Director of Stancy Bot
     kind: discord-bot
     capabilities:
-      ship_pr: false
+      ship_pr: true
       live_qa: true
-      control_skill: null
-      cleanup_automations: []
+      control_skill: control-stancy
+      cleanup_automations:
+        - friction-sweep
+        - docs-freshness
+        - legacy-reaper
     runtime_override: null
 
   iconic-recipes:
@@ -79,10 +82,13 @@ projects:
     discord_persona: Director of Iconic Recipes
     kind: web-app
     capabilities:
-      ship_pr: false
+      ship_pr: true
       live_qa: true
-      control_skill: null
-      cleanup_automations: []
+      control_skill: control-iconic-recipes
+      cleanup_automations:
+        - friction-sweep
+        - docs-freshness
+        - legacy-reaper
     runtime_override: null
 
   land-here:
@@ -93,8 +99,11 @@ projects:
     discord_persona: Director of Land Here
     kind: web-app
     capabilities:
-      ship_pr: false
+      ship_pr: true
       live_qa: true
-      control_skill: null
-      cleanup_automations: []
+      control_skill: control-land-here
+      cleanup_automations:
+        - friction-sweep
+        - docs-freshness
+        - legacy-reaper
     runtime_override: null
