@@ -33,9 +33,13 @@ On `t3-local`, Step 8 posts `<!-- workflow:terminal outcome=<merged|parked|ready
 - `loop_capped`: `<id> loop capped — needs more work` (blue `3447003`)
 - Scheduled cleanup with no Linear ticket: `<Sweep name> complete` (blue `3447003`, link to PR or run)
 
-### 5. Watchers & Cleanup
+### 5. Watchers, Cleanup & T3 Thread Settlement
 - Unwatch or close any completed cloud/subagent watchers and update orchestrator memory to clear active run state.
+- **On `t3-local`:** call `t3_thread_organize(action: "settle")` (omitting `threadId` to settle the current thread at turn end) **only** when no further human action is needed:
+  - `outcome == merged` and `deploy_check` is `passed` or `none`
+  - `outcome == empty_diff` on a scheduled sweep (`docs-freshness`, `friction-sweep`, `legacy-reaper`)
+- **Leave the thread unsettled** whenever owner attention is needed: `parked`, `ready_for_will`, `loop_capped`, `deploy_check: failed`, or `empty_diff` on a Linear ticket (`FUR-*`).
 
 ## Completion Criterion
 
-Linear status and summary comment are updated, any qualifying friction/cleanup tickets are verified, exactly one terminal Discord embed is sent, and active watchers are cleared.
+Linear status and summary comment are updated, any qualifying friction/cleanup tickets are verified, exactly one terminal Discord embed is sent, active watchers are cleared, and `t3-local` threads with no remaining human action are settled.
