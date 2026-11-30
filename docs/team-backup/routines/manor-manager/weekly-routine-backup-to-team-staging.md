@@ -1,7 +1,7 @@
 # Weekly routine backup to team staging
 
 - Folder: weekly-routine-backup-to-team-staging
-- Schedule: CRON_TZ=America/New_York 45 19 * * 0 (Sundays around 7:45 PM, flexible ±15 min)
+- Schedule: CRON_TZ=America/New_York 45 19 * * 0 (Every Sunday around 7:45 PM America/New_York (may run up to 15 min early or 15 min late), flexible ±15 min)
 - Status: enabled
 
 ## Prompt

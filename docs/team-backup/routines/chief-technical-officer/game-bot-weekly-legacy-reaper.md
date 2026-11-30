@@ -1,20 +1,24 @@
-# Game Bot weekly legacy reaper
+# Weekly legacy reaper
 
-- Folder id: game-bot-weekly-legacy-reaper
-- Status: enabled
-- Trigger: Every Sunday around 5:30 AM America/New_York (may run up to 15 min late)
-- Schedule: CRON_TZ=America/New_York 30 5 * * 0
-- Timing: flexible, earlyMinutes 0, lateMinutes 15
+Folder id: game-bot-weekly-legacy-reaper
+Status: enabled
+Trigger: Every Sunday around 5:30 AM America/New_York (may run up to 15 min late)
+Schedule: "CRON_TZ=America/New_York 30 5 * * 0"
+Timing: flexible, earlyMinutes 0, lateMinutes 15 (firesAt "CRON_TZ=America/New_York 32 5 * * 0")
 
 ## Saved prompt
 
-Launch Game Bot's weekly legacy reaper as a Cursor cloud agent.
+Run the Weekly Legacy Reaper across all eligible repos as Chief Technical Officer. Read docs/workflow/registry.yaml, profiles.md, runtime.md and stages/01-trigger.md (section 4) fresh from github.com/furtivespy/ai-tool-n-docs (branch main).
 
-1. Read the current docs/cleanup-automations.md from the default branch (master) of github.com/furtivespy/games-discord-bot, fetched fresh on every run. Find the "Weekly legacy reaper" section and copy the text inside the fenced code block under its "Prompt" heading exactly, with nothing added or removed. Ignore the schedule and other settings in that file; Will wants this run Sundays at 5:30 AM ET. If the file, section or prompt is missing, launch nothing and tell Will in this Grok Bot chat in one sentence.
-2. List cloud agents across all scopes first. If 6 or more are already running, launch nothing and tell Will in this chat in one sentence. If a legacy reaper agent from an earlier run is still running, skip this run silently.
-3. Launch one cloud agent on https://github.com/furtivespy/games-discord-bot, branched from master, with that prompt as its full instructions. The agent opens at most one PR and stops; Will reviews the PR himself. Don't launch review, QA or ship-pr agents for it, and don't move any Linear tickets yourself.
-4. Send nothing at launch: no Discord post and no chat message.
+T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt (read from file, never print or paste anywhere).
 
-When that cloud agent finishes, post one Discord embed to the CTO webhook in the same style as a standard pipeline handoff. Use username "Director of Game Bot", no content field, and color 3447003. The title is "Legacy reaper complete". Link the url to the PR if one was opened, otherwise to the agent's run. The description is a one- or two-line summary of what was removed and which FUR cleanup issues were completed, or that nothing was ready. Never reveal the webhook URL. Then stop watching that agent.
+Capacity — TEMPORARY OVERRIDE (Will, 2026-11-25): a flat cap of 2 active pipeline jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count running T3 Code pipeline threads (via the T3 Code connector), running Cursor cloud agents, and open Bot-Work PRs dispatched to T3 with no ready-for-qa or workflow:terminal signal back yet (PRs waiting on QA Department don't count).
 
-Who gets told: on success, only that completion embed in Discord, with no chat message to Will. Will hears from this chat only if the launch fails or is blocked as described above.
+For each project in registry.yaml whose capabilities.cleanup_automations includes `legacy-reaper`:
+1. Confirm docs/cleanup-automations.md on that repo's default_branch contains the "Weekly legacy reaper" prompt. If missing, message Will once in chat and skip that project.
+2. Skip silently if a legacy-reaper run or an open legacy-reaper PR for that repo is already active, or if launching would put active jobs over 2.
+3. POST JSON (Content-Type: application/json, only these fields) to T3_WEBHOOK:
+   {"work_id":"legacy-reaper","repo_slug":"<slug>","stage":"implement","profile":"maintenance","pass":1,"trigger_kind":"legacy_reaper","pr_number":null,"t3_thread_id":null}
+   Fall back to cursor-cloud only when runtime.md has fallback_location: cursor-cloud AND cursor in enabled_harnesses; otherwise skip that repo silently this week.
+
+Post nothing at launch; the queue drain and merge listener handle the Moment-2 Discord closeout if a PR opens. Message Will in this Grok Bot chat only if a prompt doc is missing or a connector/auth failure blocks every dispatch; otherwise end with no message.

@@ -1,32 +1,41 @@
 # Bot-Work queue drain
 
-- Folder id: <UUID_16>
-- Status: enabled
-- Trigger: Every 20 minutes, 9:00 AM – 10:40 PM (may run up to 19 min late)
-- Schedule: CRON_TZ=America/New_York */20 9-22 * * *
-- Timing: flexible, earlyMinutes 0, lateMinutes 19
+Folder id: <UUID_15>
+Status: enabled
+Trigger: Every 20 minutes (may run up to 10 min late)
+Schedule: "CRON_TZ=America/New_York */20 * * * *"
+Timing: flexible, earlyMinutes 0, lateMinutes 10 (firesAt "CRON_TZ=America/New_York 7,27,47 * * * *")
 
 ## Saved prompt
 
-Silently drain the Bot-Work cloud-agent queue. Do not message Will. Do not Discord about capacity or queue depth.
+Silently run the Bot-Work queue drain as Chief Technical Officer. Read docs/workflow/README.md, registry.yaml, profiles.md, runtime.md and stages/01-trigger.md, 04-qa.md, 06-post-ship.md fresh from github.com/furtivespy/ai-tool-n-docs (branch main) and follow them. Runs around the clock on purpose (Will, 2026-11-24).
 
-Soft max: 6 concurrent running cloud agents for Bot-Work (leave 2 of Pro's ~8 for ad-hoc). Count running agents on the account before every launch.
+Local secrets on the box (read from file, never print or paste anywhere):
+- Discord: per-project channels (Will, 2026-11-29). Post with `/home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-post.sh <repo_slug> <payload.json>` (prints the HTTP code; never echoes the URL). Routing is in discord-routes.json next to it: bender-bot -> #bender-bot, game-bot -> #game-bot, stancy-bot and barrelhouse-bill -> #other-bots, iconic-recipes, land-here and anything else -> the original CTO webhook.
+- T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt
+QA Department Grok Bot agent id: <AGENT_ID:qa-department> (reach it with SendToAgent, priority true).
+Linear (team FUR): Todo=<UUID_9>, In Progress=<UUID_10>, In Review=<UUID_11>, label "Needs more work"=<UUID_12>, Owner (Will)=<UUID_13>.
 
-Priority order while under soft max 6:
-1. In-flight pipeline steps blocked only on a free slot (work finished → launch review; review needs_more_work and pass under 3 → fix on same PR/branch; test job failing and pass under 3 → fix on same PR/branch; QA Department reported FAIL and pass under 3 → fix on same PR/branch with QA's failures; Game Bot QA PASS handed off but ship agent not yet launched → launch it). Use memory/pass tracking and Linear In Progress + Bot-Work issues. Older tickets first. Launch silently — no Discord for reviewer, fix-pass, or QA steps.
-2. Review ready_for_will with a green test job but not yet sent to QA → send it to QA Department (agent id <AGENT_ID:qa-department>) per the Bot-Work Todo pipeline QA gate. Tickets already awaiting QA: leave alone (don't re-send unless QA has been silent for more than ~3 hours; then nudge QA once).
-3. Then Todo + Bot-Work issues (oldest updated first): map project to repo, launch pass-1 work agent, set In Progress, Discord "<id> worker starting" only when the launch succeeds. Game Bot maps to https://github.com/furtivespy/games-discord-bot.
+T3 dispatch = POST JSON with Content-Type: application/json to T3_WEBHOOK containing only {"work_id","repo_slug","stage","profile","pass","trigger_kind","pr_number","t3_thread_id"}; 2xx is success. Discord post = embeds-only JSON (no content), username = discord_persona from registry.yaml, fields Ticket (linked), Status, PR, sent with discord-post.sh for the PR's repo_slug; expect 204. Pass cap is 6.
 
-Skip tickets already running an agent or awaiting QA. Never exceed soft max 6. If nothing to do, end with no user message and no Discord.
+Capacity — TEMPORARY OVERRIDE (Will, 2026-11-25): a flat cap of 2 active jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count active pipeline jobs: running T3 Code pipeline threads (check with the T3 Code connector), any running Cursor cloud agents, plus open Bot-Work PRs currently in T3 work (a fix/implement/merge_gate dispatched with no ready-for-qa or workflow:terminal signal back yet). PRs waiting on QA Department do not count. Never launch new T3 work (implement, fix, merge_gate) past 2; let running work finish naturally. Steps 1 and 2 below (QA handoff, closeout) are not launches and always run. In steps 3 and 4, dispatch only up to free capacity, in-flight work (step 3) before new Todo tickets (step 4); otherwise leave it for a later run.
 
-Discord override: ONLY post on (1) Todo→In Progress pickup and (2) handoff to Will — QA PASS (after ready_for_will + green test job), or pass-3 loop capped. Never post intermediate Discord. GAME BOT EXCEPTION (Will 2026-11-17): on QA PASS do NOT post "ready for Will"; instead, after the ship-pr agent finishes, post one embed "<id> shipped" (color 3066993; what shipped, short merge sha, deploy check, new FUR issues) or "<id> parked for Will" (color 3447003; what it does and why it's waiting). See the Bot-Work Todo pipeline's Game Bot section for the ship step (no master merge; follow .agents/skills/ship-pr/SKILL.md).
+Execute in priority order:
 
-CI gate (Will 2026-09-18): only the test-suite check counts. Failing and pass under 3 → fresh fix agent. Still running → wait. Failing at pass 3 → loop capped.
+1. PRs awaiting live QA (open PRs labeled `ready-for-qa` in any registry.yaml repo):
+   - Parse the `<!-- workflow:qa-handoff ... -->` comment for work_id, repo_slug, profile, depth, pass, head, t3_thread_id. Confirm the PR head still equals `head` and the CI test job is green; if not, leave it for the next run.
+   - Remove `ready-for-qa` first (prevents duplicate dispatch), post a PR comment `<!-- workflow:qa-sent head=<head> -->`, then SendToAgent to QA Department per stages/04-qa.md: Linear URL with Change / Done-when, PR URL, branch, exact head, qa_depth, notable risks, and ask it to reply to Chief Technical Officer starting with `QA: PASS`, `QA: FAIL` or `QA: BLOCKED`, write the `## QA` PR comment and the qa-status block. Leave Linear In Progress.
+   - For PRs with a qa-sent marker older than 3 hours and no QA verdict for that head, nudge QA Department once (post `<!-- workflow:qa-nudged head=<head> -->` so it only happens once).
 
-QA gate (Will 2026-10-21): a clean review + green tests goes to QA Department, not Will. Only QA PASS hands off to Will (In Review, assign Will, Discord ready for Will except Game Bot, Linear comment with QA summary/screenshots). QA FAIL goes back to a fresh fix agent inside the 3-pass cap.
+2. PRs awaiting terminal closeout (open or merged PRs labeled `workflow:notify`): read `<!-- workflow:terminal ... -->`, make Linear match stages/06-post-ship.md (status, assignee, Needs more work label, 6-item handoff comment), post the single Moment-2 embed (shipped 3066993, parked for Will 3447003, ready for Will 3447003, loop capped — needs more work 3447003, or "<Sweep name> complete" 3447003 for sweeps with no ticket), then remove `workflow:notify`. On loop_capped or a failed deploy check, also ping Will once in chat.
 
-On loop capped: addLabels ["Needs more work"] (id <UUID_14>). On QA-pass handoff: removeLabels ["Needs more work"] if present. Always post the Linear ticket comment on In Review handoff.
+3. QA verdicts not yet forwarded: for PRs with a qa-sent marker, read the `## QA` comment / qa-status block for the current head. Skip if a `<!-- workflow:qa-forwarded head=<head> -->` comment already exists (the main chat may already have handled it). Otherwise:
+   - PASS: if capabilities.ship_pr is true, POST stage "merge_gate" (same pass, trigger_kind "queue_drain", pr_number, t3_thread_id) when capacity allows. If ship_pr is false: Linear In Review, assign Will, remove Needs more work, 6-item handoff comment, Moment-2 "<id> ready for Will" embed (attach a QA screenshot URL if given).
+   - FAIL and pass < 6: keep In Progress, POST stage "fix" with pass+1, trigger_kind "queue_drain" when capacity allows. No Discord.
+   - FAIL and pass == 6: loop-capped handoff (In Review, assign Will, add Needs more work, 6-item comment, Discord "<id> loop capped — needs more work", one chat ping to Will).
+   - BLOCKED: ask QA once; if still blocked on a later run, ping Will once.
+   Post the qa-forwarded marker comment only once the verdict has actually been acted on (dispatched or handed off).
 
-Follow the same Discord username/field/color rules, three-axis review loop, and QA gate as the Bot-Work Todo pipeline. Webhook path: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-webhook.txt — never paste the URL into chat.
+4. Drain the oldest Todo + Bot-Work Linear issues in registry.yaml projects, up to free capacity: map via registry.yaml, resolve profile, POST stage "implement", pass 1, trigger_kind "queue_drain". If T3 is unreachable, fall back to cursor-cloud only when runtime.md has fallback_location: cursor-cloud AND cursor in enabled_harnesses; otherwise hold silently in Todo. On success set In Progress and post the Moment-1 "<id> worker starting" embed (15105570).
 
-On agent-completion wakes elsewhere, and when QA Department replies, apply this same logic.
+Never message Will about queue depth, capacity, holds or progress. Message Will in this Grok Bot chat only for loop caps, a failed deploy check, QA still blocked after one retry, an unmapped project, or an auth/connector failure. If nothing qualified, end with no chat message and no Discord post.

@@ -219,7 +219,7 @@ Use `grim:terface:update` to check the Tome for new spells, skills, and patch no
 ## Lore
 Originally Grimoire was the #1 coding GPT in the openAI GPT store  
 With over 3 million chats!
-[Meet the original Grimoire](https://chatgpt.com/g/g-<GPT_ID>-grimoire)  
+[Meet the original Grimoire](https://chatgpt.com/g/g-n7Rs0IK86-grimoire)  
 
 But now, the wizard has escaped! 
 Grimoire is now everywhere.
@@ -229,4 +229,4 @@ To be discovered...
 
 ## Routines
 
-- None captured
+- none

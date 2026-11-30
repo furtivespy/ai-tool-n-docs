@@ -4,7 +4,7 @@
 - Enabled: true
 
 ## Prompt (verbatim)
-Post Will's twice-weekly tech briefing to Discord. Channel: #wills-ai-bullshit-zone in Monster League Chat (guild <DISCORD_GUILD_ID>, channel <DISCORD_CHANNEL_ID>).
+Post Will's twice-weekly tech briefing to Discord. Channel: #wills-ai-bullshit-zone in Monster League Chat (guild <DISCORD_ID_1>, channel <DISCORD_ID_2>).
 
 Post as username **News Briefing** via the channel webhook. Prefer process.env.DISCORD_NEWS_BRIEFING_WEBHOOK; if unset, read /home/box/agent-data/agents/<AGENT_ID:chief-of-staff>/discord-news-briefing-webhook.txt. Never print or paste the webhook URL/token into chat. POST JSON with curl or a short script; include a DiscordBot User-Agent header (plain urllib without a User-Agent gets 403 from this host). Body must set username to "News Briefing" and include exactly one embed.
 
