@@ -44,8 +44,8 @@ Consult each file only for the branch or decision it owns:
 If Step 2 produces no PR or an empty diff against the base branch:
 
 1. Skip Steps 3–7.
-2. Move Linear to `In Review`, remove `"Needs more work"` if present, assign the owner, and post a brief Linear comment noting the empty diff.
-3. Post the `<id> ready for Will` Discord embed (color `3447003`) noting the empty diff and stop.
+2. **Scheduled sweeps** (`docs-freshness`, `friction-sweep`, `legacy-reaper`): no action needed — settle the `t3-local` thread via `t3_thread_organize(action: "settle")` and stop (omit Discord post unless the sweep explicitly requires one).
+3. **Linear tickets (`FUR-*`):** move Linear to `In Review`, remove `"Needs more work"` if present, assign the owner, and post a brief Linear comment noting the empty diff. Post the `<id> ready for Will` Discord embed (color `3447003`) noting the empty diff, **leave the `t3-local` thread unsettled** for owner review, and stop.
 
 ## Linear State & Handoff Rules
 

@@ -33,7 +33,7 @@ Per [runtime.md](../runtime.md), reuse the existing Step 2 worktree thread on `t
 
 ## Completion Criterion
 
-Push branch, open or update the PR (or confirm empty diff), and return:
+Push branch, open or update the PR (on `t3-local`, open with `pull_request_create` or link via `link_pull_request` so T3 tracks PR state), or confirm empty diff, and return:
 
 ```yaml
 status: "ready_for_review | empty_diff | blocked"
