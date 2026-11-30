@@ -9,6 +9,7 @@ Run friction evaluation on `merged` PRs (or when a durable repo bug caused a par
 
 - **On `t3-local` (recommended primary path):** resume the Step 2 implementation thread briefly with `{ outcome, pr_url, gate_friction_candidates }`. Because the implementer lived the test suite, build, and docs firsthand, it evaluates both its own experience and Step 7's `gate_friction_candidates` against the repo's `.agents/skills/friction-log/SKILL.md` bar (durable, recurring, reproducible, repo-owned; search existing open `friction` issues first to avoid duplicates) and files qualifying Linear issues.
 - **Fallback (`cursor-cloud` or unavailable/closed thread):** evaluate `friction_candidates` (Step 2) + `gate_friction_candidates` (Step 7) against the same `.agents/skills/friction-log/SKILL.md` rules and file only items meeting every criterion.
+- **Always assign the Linear project:** every filed friction issue must be assigned to the repo's `linear_project` from [registry.yaml](../registry.yaml) (team `FUR`, label `friction`, and priority set). Use Linear MCP (`project: "<linear_project>"`) when available; if the runner's issue tool (such as T3 Code's built-in `create_issue`) does not expose Linear `project` or `priority` fields, prefix the title with `<linear_project>: ` and include `Project: <linear_project>` + `Priority: <level>` at the top of the description so it never lands unattributable in team backlog.
 - If nothing meets the bar, file nothing.
 
 ### 2. Cleanup Ticket Audit
