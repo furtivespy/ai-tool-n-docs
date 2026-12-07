@@ -12,7 +12,7 @@ A PR just merged (see the github_event in this wake). Act as Chief Technical Off
 Local secrets on the box (read from file, never print or paste anywhere):
 - Discord: per-project channels (Will, 2026-11-29). Post with `/home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-post.sh <repo_slug> <payload.json>` (prints the HTTP code; never echoes the URL). Routing is in discord-routes.json next to it: bender-bot -> #bender-bot, game-bot -> #game-bot, stancy-bot and barrelhouse-bill -> #other-bots, iconic-recipes, land-here and anything else -> the original CTO webhook.
 - T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt
-Linear (team FUR): In Progress=<UUID_10>, In Review=<UUID_11>, Owner (Will)=<UUID_13>.
+Linear (team FUR): In Progress=<UUID_10>, In Review=<UUID_11>, Owner (<OWNER_FULL_NAME>)=<UUID_13>.
 
 Capacity — TEMPORARY OVERRIDE (Will, 2026-11-25): a flat cap of 2 active pipeline jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count running T3 Code pipeline threads (via the T3 Code connector), running Cursor cloud agents, and open Bot-Work PRs dispatched to T3 with no ready-for-qa or workflow:terminal signal back yet (PRs waiting on QA Department don't count). Closeouts and Dependabot rebase comments are not launches and always run.
 

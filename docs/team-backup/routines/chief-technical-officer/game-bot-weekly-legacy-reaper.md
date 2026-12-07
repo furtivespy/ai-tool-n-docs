@@ -4,7 +4,7 @@ Folder id: game-bot-weekly-legacy-reaper
 Status: enabled
 Trigger: Every Sunday around 5:30 AM America/New_York (may run up to 15 min late)
 Schedule: "CRON_TZ=America/New_York 30 5 * * 0"
-Timing: flexible, earlyMinutes 0, lateMinutes 15 (firesAt "CRON_TZ=America/New_York 32 5 * * 0")
+Timing: flexible, earlyMinutes 0, lateMinutes 15
 
 ## Saved prompt
 

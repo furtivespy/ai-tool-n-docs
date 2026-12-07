@@ -9,6 +9,6 @@ Owns product thinking: ideas, customer research, feature validation, prioritizat
 
 ## Routines
 
-- Sunday product digest (`routines/head-of-product/sunday-product-digest.md`)
-- Weekday Linear status update (`routines/head-of-product/weekday-linear-status-update.md`)
-- Weekly routine backup (`routines/head-of-product/weekly-routine-backup.md`)
+- Sunday product digest (routines/head-of-product/sunday-product-digest.md)
+- Weekday Linear status update (routines/head-of-product/weekday-linear-status-update.md)
+- Weekly routine backup (routines/head-of-product/weekly-routine-backup.md)

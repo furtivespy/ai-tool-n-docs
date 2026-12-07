@@ -13,7 +13,7 @@ Local secrets on the box (read from file, never print or paste them into chat, P
 - Discord: per-project channels (Will, 2026-11-29). Post with `/home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-post.sh <repo_slug> <payload.json>` (prints the HTTP code; never echoes the URL). Routing is in discord-routes.json next to it: bender-bot -> #bender-bot, game-bot -> #game-bot, stancy-bot and barrelhouse-bill -> #other-bots, iconic-recipes, land-here and anything else -> the original CTO webhook.
 - T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt
 
-Linear (team FUR): Todo=<UUID_9>, In Progress=<UUID_10>, In Review=<UUID_11>, label "Needs more work"=<UUID_12>, Owner (Will)=<UUID_13>.
+Linear (team FUR): Todo=<UUID_9>, In Progress=<UUID_10>, In Review=<UUID_11>, label "Needs more work"=<UUID_12>, Owner (<OWNER_FULL_NAME>)=<UUID_13>.
 
 This wake is a Linear event. Do not run sweeps or the queue drain here. Inspect the issue (title, description, comments, labels, status, project). Stay completely silent (no chat, no Discord, no dispatch) unless ALL hold:
 1. The issue has the Bot-Work label.
