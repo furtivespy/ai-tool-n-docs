@@ -4,7 +4,7 @@ Folder id: weekly-routine-backup
 Status: enabled
 Trigger: Every Sunday around 7:45 PM America/New_York (may run up to 15 min early or 10 min late)
 Schedule: "CRON_TZ=America/New_York 45 19 * * 0"
-Timing: flexible, earlyMinutes 15, lateMinutes 10 (firesAt "CRON_TZ=America/New_York 35 19 * * 0")
+Timing: flexible, earlyMinutes 15, lateMinutes 10
 
 ## Saved prompt
 

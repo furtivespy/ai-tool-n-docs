@@ -4,13 +4,13 @@ Folder id: weekly-dependency-deprecation-audit
 Status: enabled
 Trigger: Every Sunday around 9:00 AM America/New_York (may run up to 15 min early or 15 min late)
 Schedule: "CRON_TZ=America/New_York 0 9 * * 0"
-Timing: flexible, earlyMinutes 15, lateMinutes 15 (firesAt "CRON_TZ=America/New_York 45 8 * * 0")
+Timing: flexible, earlyMinutes 15, lateMinutes 15
 
 ## Saved prompt
 
 Weekly Sunday dependency & model audit as Chief Technical Officer, across every project in docs/workflow/registry.yaml. Read registry.yaml, profiles.md, runtime.md and stages/01-trigger.md (section 5) fresh from github.com/furtivespy/ai-tool-n-docs (branch main) and follow them. Goal: catch things like retired model IDs before users do; Dependabot alone isn't enough.
 
-Linear (team FUR, id <UUID_8>): Backlog=<UUID_14>, Todo=<UUID_9>, In Progress=<UUID_10>, Owner (Will)=<UUID_13>.
+Linear (team FUR, id <UUID_8>): Backlog=<UUID_14>, Todo=<UUID_9>, In Progress=<UUID_10>, Owner (<OWNER_FULL_NAME>)=<UUID_13>.
 
 Scans are read-only: never open PRs or push. Do the scans yourself by reading each repo through GitHub (package.json, lockfiles, Dockerfile, .github/workflows, source files with model IDs) plus official web sources. Use read-only Cursor cloud agents only if runtime.md enables cursor and quota is available, within the concurrency cap.
 

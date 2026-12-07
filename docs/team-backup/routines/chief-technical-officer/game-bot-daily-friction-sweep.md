@@ -4,7 +4,7 @@ Folder id: game-bot-daily-friction-sweep
 Status: enabled
 Trigger: Every day around 4:00 AM America/New_York (may run up to 15 min late)
 Schedule: "CRON_TZ=America/New_York 0 4 * * *"
-Timing: flexible, earlyMinutes 0, lateMinutes 15 (firesAt "CRON_TZ=America/New_York 11 4 * * *")
+Timing: flexible, earlyMinutes 0, lateMinutes 15
 
 ## Saved prompt
 

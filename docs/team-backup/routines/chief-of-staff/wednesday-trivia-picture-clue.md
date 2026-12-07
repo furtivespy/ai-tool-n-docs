@@ -4,7 +4,7 @@
 - Enabled: true
 
 ## Prompt (verbatim)
-Will plays trivia at Stingers Pizza Pub (Manlius) on Wednesdays at 7 PM ET. The host posts a picture clue for each week's game. The goal is to find this week's clue, figure out what the picture shows, and post the picture plus useful trivia info to Discord, once per Wednesday. This routine fires every 30 minutes from 10:00 AM to 6:30 PM ET on Wednesdays. That's how "if it isn't posted yet, wait 30 minutes and try again" works, so each run is a single check.
+Will plays trivia at Stingers Pizza Pub on Wednesdays at 7 PM ET. The host posts a picture clue for each week's game. The goal is to find this week's clue, figure out what the picture shows, and post the picture plus useful trivia info to Discord, once per Wednesday. This routine fires every 30 minutes from 10:00 AM to 6:30 PM ET on Wednesdays. That's how "if it isn't posted yet, wait 30 minutes and try again" works, so each run is a single check.
 
 1. Dedupe first. Read /home/box/agent-data/agents/<AGENT_ID:chief-of-staff>/trivia/state.json. If last_posted.date is today's date (YYYY-MM-DD, ET), this week's clue is already posted, so stop silently.
 

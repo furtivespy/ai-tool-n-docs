@@ -9,8 +9,8 @@ Will's go-to for all things shopping, price finding, and deal news. Compares pri
 
 ## Routines
 
-- Saturday new sales check (`routines/god-of-commerce/saturday-new-sales-check.md`)
-- Weekday daily deal roundup (`routines/god-of-commerce/weekday-daily-deal-roundup.md`)
-- Weekend estate & yard sale rundown (`routines/god-of-commerce/weekend-estate-yard-sale-rundown.md`)
-- Weekly Aldi Finds rundown (`routines/god-of-commerce/weekly-aldi-finds-rundown.md`)
-- Weekly routine backup (`routines/god-of-commerce/weekly-routine-backup.md`)
+- Saturday new sales check (routines/god-of-commerce/saturday-new-sales-check.md)
+- Weekday daily deal roundup (routines/god-of-commerce/weekday-daily-deal-roundup.md)
+- Weekend estate & yard sale rundown (routines/god-of-commerce/weekend-estate-yard-sale-rundown.md)
+- Weekly Aldi Finds rundown (routines/god-of-commerce/weekly-aldi-finds-rundown.md)
+- Weekly routine backup (routines/god-of-commerce/weekly-routine-backup.md)
