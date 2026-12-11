@@ -9,8 +9,8 @@ Change these settings here (or override `location` / `harness` per project in [r
 ```yaml
 defaults:
   location: t3-local            # t3-local | cursor-cloud
-  harness: antigravity          # antigravity | cursor (applies when location == t3-local)
-  enabled_harnesses: [antigravity]          # antigravity-only active; add cursor back to re-enable cross-harness Cursor stages
+  harness: auto                 # auto | antigravity | cursor (Cursor / Grok Build); applies when location == t3-local
+  enabled_harnesses: [antigravity, cursor] # both antigravity and cursor (Cursor / Grok Build) enabled; remove one to pin single-harness
   fallback_location: cursor-cloud          # cursor-cloud | hold (set to hold when Cursor quota is spent so offline items wait in Todo)
   projects_root_env: T3_PROJECTS_ROOT
 
@@ -32,10 +32,10 @@ harnesses:
     provider_instance_id: antigravity
     driver_kind: antigravity
     option_keys: [thought_level]
-  cursor:
+  cursor:                       # Cursor / Grok Build
     provider_instance_id: cursor
     driver_kind: cursor
-    option_keys: [effort, reasoning_effort, contextWindow, fastMode]
+    option_keys: [effort, reasoning, reasoning_effort, contextWindow, fastMode]
 
 stage_overrides:
   trigger:
@@ -48,8 +48,8 @@ stage_overrides:
     harness_by_axis:
       standards: inherit
       spec: inherit
-      adversarial: alternate    # cross to cursor only when cursor is in enabled_harnesses and within quota
-    # review-standard routes through cursor (grok-4.7) only when cursor is enabled and within quota; otherwise uses antigravity (gemini-4-neon, thought_level: medium)
+      adversarial: alternate    # cross to the other enabled harness (cursor <-> antigravity) when both are in enabled_harnesses and within quota
+    # review-standard routes through cursor (grok-4.7) when cursor is in enabled_harnesses and within quota; otherwise uses antigravity (gemini-4-neon, thought_level: medium)
   qa:
     location: grok-box          # QA Department with local test bot / web server + browser
   merge_gate:
@@ -76,7 +76,7 @@ If `antigravity` returns a third-party quota error (e.g., on `claude-sonnet-5-5`
 ### 1. `t3-local` (Default Code Runner)
 
 - Runs locally in T3 Code using isolated git worktrees per ticket under `<projects_root>/<local_dir>` (from [registry.yaml](registry.yaml)).
-- Supports explicit `harness` selection (`antigravity` or `cursor`) per stage or per repo via `delegate_task` (`target: { providerInstanceId, model, options }`). Verify live provider availability with `orchestrator_capabilities` once per parent thread.
+- Supports `auto` or explicit `harness` selection (`antigravity` or `cursor` / Grok Build) per stage or per repo via `delegate_task` (`target: { providerInstanceId, model, options }`). With `harness: auto`, pick any harness in `enabled_harnesses` that is live in `orchestrator_capabilities` and within quota (and cross to the alternate harness for `adversarial` review). Verify live provider availability with `orchestrator_capabilities` once per parent thread.
 - Supports resuming the Step 2 worktree thread for fix passes and Step 8 friction capture.
 - Check the active time-window concurrency limit before launching new work; when crossing from overnight (8) to daytime (4) at 08:00, let running agents finish naturally and hold new launches until active count < 4.
 
@@ -130,10 +130,10 @@ Logical tiers decouple stage instructions from vendor model updates. Verify avai
 
 | Tier              | `antigravity` binding (`model` / `options`)                                                  | `cursor` binding (`model` / `options`)          |
 | ----------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `fast`            | `gemini-4-neon` *(*`thought_level: low`*)*                                                   | `claude-haiku-5-5` (`reasoning_effort: medium`) |
-| `standard`        | `gemini-4-neon` (`thought_level: medium`)                                                    | `claude-opus-5-5` (`effort: medium`)            |
+| `fast`            | `gemini-4-neon` *(*`thought_level: low`*)*                                                   | `gpt-6.2-sol` (`reasoning: medium`)             |
+| `standard`        | `gemini-4-neon` (`thought_level: medium`)                                                    | `gemini-4-neon` (`reasoning_effort: medium`)    |
 | `review-standard` | *(prefers* `cursor` *→* `grok-4.7`*; fallback* `gemini-4-neon`*,* `thought_level: medium`*)* | `grok-4.7` (`reasoning_effort: high`)           |
-| `deep`            | `gemini-4-neon` (`thought_level: high`)                                                      | `claude-opus-5-5` (`effort: high`)              |
+| `deep`            | `gemini-4-neon` (`thought_level: high`)                                                      | `gpt-6.2-astra` (`reasoning: high`)             |
 
 ## Thread Topology Contract
 

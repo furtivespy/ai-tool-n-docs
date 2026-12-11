@@ -55,7 +55,7 @@ github_repo: "furtivespy/<repo>"
 default_branch: "<master | main>"
 profile: "<resolved from profiles.md>"
 location: "<resolved from runtime_override or runtime.md defaults>"
-harness: "<antigravity | cursor | cloud>"
+harness: "<auto | antigravity | cursor | cloud>" # cursor = Cursor / Grok Build
 pass: 1
 linear_url: "<URL or null>"
 ```
