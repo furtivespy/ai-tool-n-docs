@@ -11,7 +11,7 @@ Delivers to: no one (its result stays on the routine's run record)
 
 Silently run the Bot-Work stale job sweep as Chief Technical Officer. Will's rule (2026-11-29): any pipeline job whose T3 Code thread goes more than 8 hours without a change must be resent. Will (2026-11-30) also asked for guardrails so dispatches that silently fail in T3 don't sit for hours. Runs around the clock on purpose, like the queue drain. Read docs/workflow/registry.yaml, profiles.md and runtime.md fresh from github.com/furtivespy/ai-tool-n-docs (branch main) for repo slugs, profiles, capabilities and the envelope.
 
-T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt (read from file; never print or paste it anywhere). Linear team FUR: In Progress=<UUID_10>. GitHub through the GitHub connector (gh is unauthenticated); T3 threads through the T3 Code connector. The T3 Bot-Work Pipeline Dispatcher thread is thread:project:<UUID_18>:<UUID_19> (webhook scheduled task scheduled-task:<UUID_20>). Read it with t3_thread_read; recentRuns shows each dispatch run with status completed or failed.
+T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt (read from file; never print or paste it anywhere). Linear team FUR: In Progress=<UUID_3>. GitHub through the GitHub connector (gh is unauthenticated); T3 threads through the T3 Code connector. The T3 Bot-Work Pipeline Dispatcher thread is thread:project:<UUID_1>:<UUID_7> (webhook scheduled task scheduled-task:<UUID_8>). Read it with t3_thread_read; recentRuns shows each dispatch run with status completed or failed.
 
 Do the work yourself; do not stop after listing Linear candidates. Linear updatedAt alone is NOT a staleness signal (CTO comments bump it). Judge every candidate by its PR workflow markers and its T3 threads.
 
@@ -28,6 +28,6 @@ C. RESEND (for A or B): if the job's T3 thread still shows a running turn, inter
 
 D. LIMITS: resend a job at most once per 8 hours (check for a stale-resend marker newer than 8 hours). If a job already has two stale-resend markers and is stale or lost again, do not resend; instead call WakeParent asking the Chief Technical Officer chat to tell Will once that <id> keeps stalling in T3 and needs his decision (post `<!-- workflow:stale-escalated -->` so this happens only once). Also WakeParent once if the dispatcher has had failed runs on two consecutive sweeps for a non-quota reason.
 
-E. CAPACITY: the flat cap of 2 active jobs (Will, 2026-11-25) still holds, but a stalled or lost job you are resending replaces itself and does not need a free slot. Do not dispatch anything new here.
+E. CAPACITY: the flat cap of 3 active jobs (Will, 2026-12-11; raised from 2) still holds, but a stalled or lost job you are resending replaces itself and does not need a free slot. Do not dispatch anything new here.
 
 No Discord posts. Who gets the result: no one; never message Will about resends or progress. The only outward messages are the WakeParent escalations in step D. If nothing is stale or lost, end with no message.

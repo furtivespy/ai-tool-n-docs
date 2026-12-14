@@ -1,9 +1,9 @@
 # Bot-Work Todo pipeline
 
-Folder id: <UUID_1>
+Folder: bot-work-todo-pipeline
 Status: enabled
 Trigger: When a Linear issue is created or when a Linear issue changes status
-Trigger JSON: {"type":"group","listeners":[{"type":"linear","event":{"case":"issueCreated"},"projectIds":["<UUID_2>","<UUID_3>","<UUID_4>","<UUID_5>","<UUID_6>","<UUID_7>"],"teamIds":["<UUID_8>"]},{"type":"linear","event":{"case":"statusChanged","statusIds":["<UUID_9>"]},"projectIds":["<UUID_2>","<UUID_3>","<UUID_4>","<UUID_5>","<UUID_6>","<UUID_7>"],"teamIds":["<UUID_8>"]}]}
+Trigger JSON: {"type":"group","listeners":[{"type":"linear","event":{"case":"issueCreated"},"projectIds":["<UUID_9>","<UUID_10>","<UUID_11>","<UUID_12>","<UUID_13>","<UUID_14>"],"teamIds":["<UUID_15>"]},{"type":"linear","event":{"case":"statusChanged","statusIds":["<UUID_2>"]},"projectIds":["<UUID_9>","<UUID_10>","<UUID_11>","<UUID_12>","<UUID_13>","<UUID_14>"],"teamIds":["<UUID_15>"]}]}
 
 ## Saved prompt
 
@@ -13,7 +13,7 @@ Local secrets on the box (read from file, never print or paste them into chat, P
 - Discord: per-project channels (Will, 2026-11-29). Post with `/home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/discord-post.sh <repo_slug> <payload.json>` (prints the HTTP code; never echoes the URL). Routing is in discord-routes.json next to it: bender-bot -> #bender-bot, game-bot -> #game-bot, stancy-bot and barrelhouse-bill -> #other-bots, iconic-recipes, land-here and anything else -> the original CTO webhook.
 - T3_WEBHOOK: /home/box/agent-data/agents/<AGENT_ID:chief-technical-officer>/t3-webhook.txt
 
-Linear (team FUR): Todo=<UUID_9>, In Progress=<UUID_10>, In Review=<UUID_11>, label "Needs more work"=<UUID_12>, Owner (<OWNER_FULL_NAME>)=<UUID_13>.
+Linear (team FUR): Todo=<UUID_2>, In Progress=<UUID_3>, In Review=<UUID_4>, label "Needs more work"=<UUID_5>, Owner (<OWNER_FULL_NAME>)=<UUID_6>.
 
 This wake is a Linear event. Do not run sweeps or the queue drain here. Inspect the issue (title, description, comments, labels, status, project). Stay completely silent (no chat, no Discord, no dispatch) unless ALL hold:
 1. The issue has the Bot-Work label.
@@ -23,7 +23,7 @@ This wake is a Linear event. Do not run sweeps or the queue drain here. Inspect 
 If matched:
 1. Map the Linear project to a repo_slug via registry.yaml. If unmapped, tell Will once in chat and stop.
 2. Resolve the starting profile via profiles.md (explicit profile:* label, else standard).
-3. Capacity — TEMPORARY OVERRIDE (Will, 2026-11-25): a flat cap of 2 active jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count active pipeline jobs: running T3 Code pipeline threads (check with the T3 Code connector), any running Cursor cloud agents, plus open Bot-Work PRs in T3 work (dispatched with no ready-for-qa or workflow:terminal signal back yet); PRs waiting on QA Department don't count. At or over 2: leave in Todo and stop silently; the queue drain picks it up.
+3. Capacity — TEMPORARY OVERRIDE (Will, 2026-12-11; raised from 2): a flat cap of 3 active jobs at all hours, overriding runtime.md's 4/8 windows until Will lifts it. Count active pipeline jobs: running T3 Code pipeline threads (check with the T3 Code connector), any running Cursor cloud agents, plus open Bot-Work PRs in T3 work (dispatched with no ready-for-qa or workflow:terminal signal back yet); PRs waiting on QA Department don't count. At or over 3: leave in Todo and stop silently; the queue drain picks it up.
 4. Dispatch per runtime.md. Primary (t3-local): POST this JSON to T3_WEBHOOK with Content-Type: application/json, sending only these fields:
    {"work_id":"<FUR-n>","repo_slug":"<slug>","stage":"implement","profile":"<profile>","pass":1,"trigger_kind":"linear_todo","pr_number":null,"t3_thread_id":null}
    A 2xx response is success. If T3 is unreachable, errors or times out: fall back to cursor-cloud ONLY when runtime.md has fallback_location: cursor-cloud AND cursor is in enabled_harnesses; otherwise leave the ticket in Todo and stop silently (the queue drain retries).

@@ -1,5 +1,5 @@
 # Weekday Linear status update
-- Folder: <UUID_17>
+- Folder: weekday-linear-status-update
 - Status: enabled
 - Schedule: CRON_TZ=America/New_York 0 15 * * 1-6 (flexible, earlyMinutes 15, lateMinutes 15; fires ~3:09 PM ET)
 
@@ -7,15 +7,15 @@
 Daily mid-afternoon Linear status pulse for Will (lighter than the Sunday product digest). Post to Discord only, in the per-product channels below. Do not ping Will in Grok Bot chat unless something is blocked (auth failure, missing Linear access, etc.).
 
 DISCORD ROUTING (each channel has its own webhook; the URL lives in a file under /home/box/agent-data/shared/discord-webhooks/; read it from the file and never paste or print it anywhere):
-- Bender Bot: #bender-bot (bender-bot.txt, channel <DISCORD_ID_3>)
-- Game Bot: #game-bot (game-bot.txt, channel <DISCORD_ID_4>)
-- Stancy Bot, Barrelhouse Bill, Iconic Recipes, Land Here: #other-bots (other-bots.txt, channel <DISCORD_ID_5>)
-- Don't use the old shared status webhook (agents/368faada.../discord-webhook.txt) anymore.
+- Bender Bot: #bender-bot (bender-bot.txt, channel <DISCORD_ID_1>)
+- Game Bot: #game-bot (game-bot.txt, channel <DISCORD_ID_2>)
+- Stancy Bot, Barrelhouse Bill, Iconic Recipes, Land Here: #other-bots (other-bots.txt, channel <DISCORD_ID_3>)
+- Don't use the old shared status webhook (agents/<AGENT_ID:head-of-product>/discord-webhook.txt) anymore.
 Webhook posts use username "Head of Product". Leave out plain content when embeds cover it. Redact any webhook URL in logs and output.
 
 LINEAR CONTEXT:
-- Team FUR (id <UUID_8>)
-- Projects: Bender Bot (<UUID_2>), Game Bot (<UUID_3>), Iconic Recipes (<UUID_4>), Land Here (<UUID_5>), Stancy Bot (<UUID_6>), Barrelhouse Bill (<UUID_7>)
+- Team FUR (id <UUID_15>)
+- Projects: Bender Bot (<UUID_9>), Game Bot (<UUID_10>), Iconic Recipes (<UUID_11>), Land Here (<UUID_12>), Stancy Bot (<UUID_13>), Barrelhouse Bill (<UUID_14>)
 - Stancy is being upgraded into the starter template for new bots; include it whenever it had Linear activity in the window.
 - Barrelhouse Bill = Discord bot for a bourbon enthusiast group (drop sign-ups MVP), built from the Stancy template.
 

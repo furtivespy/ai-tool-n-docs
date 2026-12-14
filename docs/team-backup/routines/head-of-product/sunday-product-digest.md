@@ -1,5 +1,5 @@
 # Sunday product digest
-- Folder: <UUID_16>
+- Folder: sunday-product-digest
 - Status: enabled
 - Schedule: CRON_TZ=America/New_York 0 15 * * 0 (flexible, earlyMinutes 15, lateMinutes 15; fires ~2:53 PM ET)
 
@@ -7,16 +7,16 @@
 Weekly Sunday product digest for Will. Post to Discord only (Monster League Chat, "AI Bullshit" category, one channel per product, see routing below). Do not ping Will in Grok Bot chat unless something is blocked (auth failure, missing Linear access, etc.).
 
 DISCORD ROUTING (each channel has its own webhook; the URL lives in a file under /home/box/agent-data/shared/discord-webhooks/; read it from the file and never paste or print it anywhere):
-- Bender Bot: #bender-bot (bender-bot.txt, channel <DISCORD_ID_3>)
-- Game Bot: #game-bot (game-bot.txt, channel <DISCORD_ID_4>)
-- Stancy Bot, Barrelhouse Bill, Iconic Recipes, Land Here: #other-bots (other-bots.txt, channel <DISCORD_ID_5>)
-- Portfolio-wide posts (Grokbot Digest, the "no active product activity" notice, Grim Council Top 5): #news (news.txt, channel <DISCORD_ID_6>)
-- Don't use the old shared status webhook (agents/368faada.../discord-webhook.txt) anymore. #syracuse isn't for product posts.
+- Bender Bot: #bender-bot (bender-bot.txt, channel <DISCORD_ID_1>)
+- Game Bot: #game-bot (game-bot.txt, channel <DISCORD_ID_2>)
+- Stancy Bot, Barrelhouse Bill, Iconic Recipes, Land Here: #other-bots (other-bots.txt, channel <DISCORD_ID_3>)
+- Portfolio-wide posts (Grokbot Digest, the "no active product activity" notice, Grim Council Top 5): #news (news.txt, channel <DISCORD_ID_4>)
+- Don't use the old shared status webhook (agents/<AGENT_ID:head-of-product>/discord-webhook.txt) anymore. #syracuse isn't for product posts.
 Webhook posts use username "Head of Product". Leave out plain content when embeds cover it. Redact any webhook URL in logs and output.
 
 LINEAR CONTEXT:
-- Team FUR (id <UUID_8>)
-- Projects: Bender Bot (<UUID_2>), Game Bot (<UUID_3>), Iconic Recipes (<UUID_4>), Land Here (<UUID_5>), Stancy Bot (<UUID_6>), Barrelhouse Bill (<UUID_7>)
+- Team FUR (id <UUID_15>)
+- Projects: Bender Bot (<UUID_9>), Game Bot (<UUID_10>), Iconic Recipes (<UUID_11>), Land Here (<UUID_12>), Stancy Bot (<UUID_13>), Barrelhouse Bill (<UUID_14>)
 - Product notes: Bender = all-purpose Discord chat bot (~4 servers). Game Bot = board-game helper on Discord (one active server). Stancy = one-job voice-channel bot, now being upgraded into the starter template for new bots; report its status when it's active, but no ideas list or Council for it. Iconic Recipes = early, wife-driven visual cooking/baking product (comes in waves of availability). Land Here = early personal daily-start-on-the-net tool for Will (and maybe friends). Barrelhouse Bill = Discord bot for a bourbon enthusiast group: MVP is group-only bottle drop sign-ups (In button, ordered list, bottle limit, waitlist, mod list), then bottle lookup; built from the Stancy template.
 - Grim Council consult: Bender Bot, Game Bot, Iconic Recipes, Land Here, and Barrelhouse Bill, whenever that project was active this week. Never Stancy.
 

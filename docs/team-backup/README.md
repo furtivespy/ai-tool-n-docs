@@ -2,7 +2,7 @@
 
 A sanitized copy of Will's Grok Bot agent team: each bot's profile, the user-created skills, and every routine prompt that could be collected. If a bad edit or a box reset happens, restore from here instead of rebuilding.
 
-Snapshot taken: 2026-12-06 21:45 ET
+Snapshot taken: 2026-12-13 21:43 ET
 
 Secrets (webhook URLs, tokens, keys) and personal data (family names, schools, home ZIP/neighborhood/address, store ids, Discord/agent/Linear ids) were replaced with placeholders like `<CHILD_1>`, `<HOME_ZIP>`, `<AGENT_ID:name>`, `<UUID_n>`. Fill them back in from memory or the live tools when restoring.
 
@@ -29,7 +29,7 @@ Secrets (webhook URLs, tokens, keys) and personal data (family names, schools, h
 - QA Department has no routine staging folder, so its routines (if any) aren't captured.
 - Dungeon Assistant and Grimoire report no routines.
 - Chief of Staff's Mon/Thu tech briefing and Wednesday trivia picture clue prompts come from its staging copies (verbatim), since a routine run can only read its own routine.
-- All other staging folders were refreshed 2026-12-06; none is stale (older than 8 days).
+- Staging folders were last refreshed 2026-12-11 or later (all within 8 days at snapshot time); none is stale.
 
 ## How to restore
 
