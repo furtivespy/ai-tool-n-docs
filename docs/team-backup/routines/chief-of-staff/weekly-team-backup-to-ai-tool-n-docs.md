@@ -14,7 +14,7 @@ Each week, back up Will's agent team (bot profiles, skills, and routine prompts)
    - Routines: my own routines, pulled verbatim with UpdateRoutine "get" for every routine in the current automation status. The other agents' routines come from /home/box/team-backup-staging/routines/<agent>/, which each agent refreshes weekly (see the README there), plus any /home/box/agent-data/agents/*/automations/*/automation.json (prompt, name, schedule only, never runs.json). If an agent's staging folder is missing or older than 8 days, note it as stale in the backup's README, and mention it to Will in your summary.
 
 2. Sanitize everything before it leaves the box. This is the most important step.
-   - Remove secrets entirely: webhook URLs, tokens, API keys, passwords, cookies, OAuth or credential ids, and the contents of any *webhook*.txt or secret file. Replace them with placeholders like `<DISCORD_WEBHOOK: stored in env DISCORD_NEWS_BRIEFING_WEBHOOK>`.
+   - Remove secrets entirely: webhook URLs, tokens, API keys, passwords, cookies, OAuth or credential ids, and the contents of any *webhook*.txt or secret file. Replace them with placeholders like `<DISCORD_WEBHOOK: stored in /home/box/agent-data/shared/discord-webhooks/news.txt>`.
    - Replace personal data with consistent placeholders:
      - Family members' names, including the kids, <SPOUSE>, and relatives, become `<CHILD_1>`, `<SPOUSE>`, and so on.
      - Schools, home address, ZIP and neighborhood, phone numbers, and email addresses get placeholders too, as do account or order numbers, bank or tuition details, and medical info.
@@ -29,6 +29,13 @@ Each week, back up Will's agent team (bot profiles, skills, and routine prompts)
 
    Compare with what's already on the repo's default branch at docs/team-backup/ using the GitHub tools, read-only. Ignore the timestamp line when comparing. If nothing meaningful changed, stop quietly.
 
-4. If something changed, launch a Cursor cloud agent on https://github.com/furtivespy/ai-tool-n-docs. Attach the sanitized snapshot files and have it replace docs/team-backup/ with them on a new branch named team-backup/YYYY-MM-DD and open a PR titled "Team backup YYYY-MM-DD". The PR body should summarize what changed: agents, skills, and routines added, removed, or edited. Tell the cloud agent to scan once more for secrets or personal data and refuse to commit any it finds. Never merge the PR; Will reviews it.
+4. If something changed, open the PR with T3 Code, not a Cursor cloud agent. Will chose this on Dec 7, 2026 so the backup doesn't depend on Cursor usage. Use the T3 Code connector (namespace user-t3code) on project ai-tool-n-docs (id <UUID_1>), with the Antigravity harness and Gemini 4 Neon at high effort. Use the method that worked for PRs #16 and #17:
+   - Zip the sanitized snapshot and attach it to a new T3 Code thread.
+   - Run in full-access mode, because auto mode stalls waiting for command approval on Will's PC.
+   - Have it replace docs/team-backup/ with the snapshot on a new branch named team-backup/YYYY-MM-DD, based on main, and open a PR titled "Team backup YYYY-MM-DD". The PR body should summarize what changed: agents, skills, and routines added, removed, or edited.
+   - Tell it to scan once more for secrets or personal data and refuse to commit any it finds.
+   - Verify the PR is open and that the branch's docs/team-backup/ matches the snapshot.
+   - Never merge the PR; Will reviews it.
+   If T3 Code is unreachable (for example, Will's PC is off), don't fall back to a cloud agent. Message Will that the snapshot is ready and the PR is waiting on T3 Code.
 
 5. When the PR is up, send Will a short note with the PR link and a one-line summary of what changed. Message him on any failure too. If nothing changed, stay quiet.
