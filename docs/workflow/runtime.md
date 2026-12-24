@@ -10,7 +10,7 @@ Change these settings here (or override `location` / `harness` per project in [r
 defaults:
   location: t3-local            # t3-local | cursor-cloud
   harness: auto                 # auto | antigravity | cursor (Cursor / Grok Build); applies when location == t3-local
-  enabled_harnesses: [antigravity, cursor] # both antigravity and cursor (Cursor / Grok Build) enabled; remove one to pin single-harness
+  enabled_harnesses: [antigravity]         # cursor (Cursor / Grok Build) disabled; re-add cursor to re-enable multi-harness
   fallback_location: cursor-cloud          # cursor-cloud | hold (set to hold when Cursor quota is spent so offline items wait in Todo)
   projects_root_env: T3_PROJECTS_ROOT
 
