@@ -4,7 +4,6 @@ Folder id: bot-work-pr-signal-listener
 Status: enabled
 Trigger: When a PR comment lands in furtivespy/games-discord-bot (by @furtivespy) or when a PR comment lands in furtivespy/node-discord-bot (by @furtivespy) or when a PR comment lands in furtivespy/iconic-recipes (by @furtivespy) or when a PR comment lands in furtivespy/land-here (by @furtivespy) or when a PR comment lands in furtivespy/gwj-discord-bot (by @furtivespy) or when a PR comment lands in furtivespy/barrelhouse-bill-bot (by @furtivespy)
 Trigger JSON: {"type":"group","listeners":[{"type":"github","repo":"furtivespy/games-discord-bot","events":["pr-comment"],"userAllowlist":["furtivespy"]},{"type":"github","repo":"furtivespy/node-discord-bot","events":["pr-comment"],"userAllowlist":["furtivespy"]},{"type":"github","repo":"furtivespy/iconic-recipes","events":["pr-comment"],"userAllowlist":["furtivespy"]},{"type":"github","repo":"furtivespy/land-here","events":["pr-comment"],"userAllowlist":["furtivespy"]},{"type":"github","repo":"furtivespy/gwj-discord-bot","events":["pr-comment"],"userAllowlist":["furtivespy"]},{"type":"github","repo":"furtivespy/barrelhouse-bill-bot","events":["pr-comment"],"userAllowlist":["furtivespy"]}]}
-Delivers to: the user in this chat
 
 ## Saved prompt
 
